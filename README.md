@@ -1,161 +1,197 @@
 # oss-audit-24BCY10080
 
-> A capstone project for the Open Source Software course, involving a detailed audit of the Apache HTTP Server, supported by Linux-based shell scripting assignments.
-
----
-
-## Student Information
-
-| Field                  | Details              |
-|------------------------|----------------------|
-| **Student Name**       | Utkarsh Sharma       |
-| **Registration Number**| 24BCY10080           |
-| **Course**             | Open Source Software |
+## Open Source Software Audit — Capstone Project
+**Course:** Open Source Software  
+**Student:** Utkarsh Sharma  
+**Registration Number:** 24BCY10080  
+**Chosen Software:** Apache HTTP Server (Apache License 2.0)
 
 ---
 
 ## Project Overview
 
-This project presents a comprehensive audit of the **Apache HTTP Server**, one of the most widely deployed open-source web servers in the world. The audit covers:
-
-- The origin, history, and evolution of Apache HTTP Server
-- Its licensing model (Apache License 2.0) and implications
-- The surrounding open-source ecosystem and community
-- A comparison with proprietary web server alternatives
-- Practical implementation through five Linux-based Bash shell scripts that demonstrate core open-source system administration concepts
-
-The scripting component reinforces theoretical understanding by applying Linux command-line tools, file handling, process inspection, and system auditing techniques in a real environment.
+This repository contains all shell scripts and supporting materials for the **Open Source Audit** capstone project. The audit examines **Apache HTTP Server**, its origin, philosophy, licensing, Linux footprint, ecosystem, and comparison with proprietary alternatives.
 
 ---
 
-## Tech Stack
-
-| Component            | Details                                                          |
-|----------------------|------------------------------------------------------------------|
-| **Operating System** | Kali Linux / Ubuntu (Linux-based)                                |
-| **Shell**            | Bash (`/bin/bash`)                                               |
-| **Web Server**       | Apache HTTP Server (`apache2`)                                   |
-| **Package Manager**  | `apt` (Advanced Package Tool)                                    |
-| **Core Utilities**   | `uname`, `whoami`, `dpkg`, `du`, `grep`, `awk`, `date`, `uptime` |
-
----
-
-## Project Structure
+## Repository Structure
 
 ```
-open-source-audit-apache/
-│
-├── script1.sh          # System Identity Report
-├── script2.sh          # FOSS Package Inspector
-├── script3.sh          # Disk and Permission Auditor
-├── script4.sh          # Log File Analyzer
-├── script5.sh          # Open Source Manifesto Generator
-│
-└── README.md           # Project documentation
+oss-audit-24BCY10080/
+├── script1.sh      # System Identity Report
+├── script2.sh      # FOSS Package Inspector
+├── script3.sh      # Disk and Permission Auditor
+├── script4.sh      # Log File Analyzer
+├── script5.sh      # Open Source Manifesto Generator
+├── README.md       # This file
 ```
 
 ---
 
-## Setup Instructions
+## Scripts Description
+
+### Script 1 - System Identity Report
+**File:** `script1.sh`
+
+Displays a formatted audit panel with system information: Linux distro name, kernel version, logged-in user, home directory, uptime, current date/time, and a note identifying the GPL license under which Linux is distributed, alongside the chosen software — Apache HTTP Server.
+
+**Concepts used:** Variables, `echo`, command substitution `$()`, `grep` with `cut` and `tr` for distro detection, basic output formatting.
+
+---
+
+### Script 2 - FOSS Package Inspector
+**File:** `script2.sh`
+
+Checks whether the `apache2` package is installed on the system using `dpkg`, prints its version and package summary, and displays a philosophy note about the package using a `case` statement. Supports notes for other common FOSS packages as well.
+
+**Concepts used:** `if-then-else`, `case` statement, `dpkg -l`, pipes with `grep`, hardcoded package variable.
+
+---
+
+### Script 3 - Disk and Permission Auditor
+**File:** `script3.sh`
+
+Loops through a predefined list of important system directories and reports the disk space used by each, along with the owner, group, and permission string. Also performs a dedicated check on the Apache configuration directory `/etc/apache2`.
+
+**Concepts used:** `for` loop over arrays, `du -sh`, `ls -ld`, `awk` to extract fields, conditional directory existence checks.
+
+---
+
+### Script 4 - Log File Analyzer
+**File:** `script4.sh`
+
+Reads a log file line by line, counts how many lines contain a specified keyword (default: `error`), and prints a summary report with the last 5 matching lines. Includes retry logic if the file is found to be empty on the first check.
+
+**Concepts used:** `while read` loop, `if-then`, counter variables `$(())`, command-line arguments (`$1`, `$2`), `grep`, `tail`, `sleep`-based retry logic.
+
+---
+
+### Script 5 - Open Source Manifesto Generator
+**File:** `script5.sh`
+
+Interactively asks the user three questions about their open-source values and composes a personalised open-source philosophy statement using their answers along with the current date and system username. The manifesto is saved to a `.txt` file named after the current user.
+
+**Concepts used:** `read -p` for user input, string interpolation into output, file writing with `>`, `date` command, `whoami`, alias concept demonstration.
+
+---
+
+## How to Run Each Script on Linux
 
 ### Prerequisites
+- A Linux system (Kali Linux or Ubuntu recommended)
+- Bash shell (version 4.0 or higher — check with `bash --version`)
+- Apache HTTP Server installed (`sudo apt install apache2 -y`)
 
-Ensure you are running a Debian/Ubuntu-based Linux distribution (Kali Linux or Ubuntu recommended).
-
-### Step 1 — Update Package Lists
-
+### Step 1 - Clone the repository
 ```bash
-sudo apt update
+git clone https://github.com/Xylarian/oss-audit-24BCY10080.git
+cd oss-audit-24BCY10080
 ```
 
-### Step 2 — Install Apache HTTP Server
-
+### Step 2 - Install Apache HTTP Server
 ```bash
+sudo apt update
 sudo apt install apache2 -y
 ```
 
-### Step 3 — Verify Installation
-
+### Step 3 - Make scripts executable
 ```bash
-apache2 -v
+chmod +x script1.sh
+chmod +x script2.sh
+chmod +x script3.sh
+chmod +x script4.sh
+chmod +x script5.sh
 ```
 
-### Step 4 — Make Scripts Executable
+### Step 4 - Run each script
 
+**Script 1 - System Identity Report**
 ```bash
-chmod +x script1.sh script2.sh script3.sh script4.sh script5.sh
+./script1.sh
+```
+No arguments needed. Displays system information and audit details automatically.
+
+---
+
+**Script 2 - FOSS Package Inspector**
+```bash
+./script2.sh
+```
+No arguments needed. Inspects the `apache2` package by default and prints its details and philosophy note.
+
+---
+
+**Script 3 - Disk and Permission Auditor**
+```bash
+# Run as normal user
+./script3.sh
+
+# Run with sudo for complete directory size reporting
+sudo ./script3.sh
+```
+No arguments needed. Audits standard system directories and the Apache config path automatically.
+
+---
+
+**Script 4 - Log File Analyzer**
+```bash
+# Basic usage - search for 'error' in syslog (default keyword)
+./script4.sh /var/log/syslog
+
+# Search for a specific keyword
+./script4.sh /var/log/syslog warning
+./script4.sh /var/log/auth.log failed
+
+# On Kali Linux
+./script4.sh /var/log/kern.log error
 ```
 
 ---
 
-## How to Run the Scripts
-
-| Script       | Command                                        |
-|--------------|------------------------------------------------|
-| `script1.sh` | `./script1.sh`                                 |
-| `script2.sh` | `./script2.sh`                                 |
-| `script3.sh` | `./script3.sh`                                 |
-| `script4.sh` | `./script4.sh /var/log/apache2/error.log error`|
-| `script5.sh` | `./script5.sh`                                 |
-
-> **Note:** `script4.sh` requires two arguments — the path to a log file and a keyword to search for. The keyword defaults to `error` if not provided.
+**Script 5 - Open Source Manifesto Generator**
+```bash
+./script5.sh
+```
+Interactive - will prompt you for three answers. The manifesto is saved to `manifesto_<username>.txt` in the current working directory.
 
 ---
 
-## Script Descriptions
+## Dependencies
 
-| Script       | Title                        | Description                                                                                                  |
-|--------------|------------------------------|--------------------------------------------------------------------------------------------------------------|
-| `script1.sh` | System Identity Report       | Displays key system information including kernel version, logged-in user, distro name, uptime, and date/time. |
-| `script2.sh` | FOSS Package Inspector       | Checks whether `apache2` is installed using `dpkg`, displays package details, and uses a `case` statement to print a philosophy note about the package. |
-| `script3.sh` | Disk and Permission Auditor  | Iterates over a predefined list of system directories, reporting their permissions, ownership, and disk usage. Also checks for the Apache configuration directory. |
-| `script4.sh` | Log File Analyzer            | Accepts a log file path and keyword as arguments, counts keyword occurrences line by line using a `while` loop, and displays the last five matching lines. |
-| `script5.sh` | Open Source Manifesto Generator | Prompts the user for three inputs, collects system metadata, and generates a personalized open-source manifesto saved to a `.txt` file. |
+All scripts use only standard Linux utilities available on any Debian/Ubuntu-based distribution:
 
----
+| Utility  | Purpose                        | Available By Default     |
+|----------|--------------------------------|--------------------------|
+| `bash`   | Shell interpreter              | Yes                      |
+| `uname`  | Kernel/OS info                 | Yes                      |
+| `whoami` | Current user                   | Yes                      |
+| `uptime` | System uptime                  | Yes                      |
+| `date`   | Date/time                      | Yes                      |
+| `du`     | Disk usage                     | Yes                      |
+| `ls`     | File/directory info            | Yes                      |
+| `awk`    | Text processing                | Yes                      |
+| `grep`   | Pattern matching               | Yes                      |
+| `tail`   | Last N lines of output         | Yes                      |
+| `dpkg`   | Package info (Debian systems)  | On Debian/Ubuntu/Kali    |
+| `sleep`  | Retry delay                    | Yes                      |
 
-## Output Explanation
-
-- **script1.sh** — Prints a formatted system audit panel with distribution, kernel, user, home directory, uptime, date, and GPL license note.
-- **script2.sh** — Confirms whether Apache is installed and outputs version/package details. The `case` block prints a contextual philosophy note.
-- **script3.sh** — Produces a directory audit table showing permissions, owner, group, and size for `/etc`, `/var/log`, `/home`, `/usr/bin`, `/tmp`, and the Apache config directory.
-- **script4.sh** — Outputs a log analysis report: file name, keyword searched, total occurrence count, and the last five matching log lines.
-- **script5.sh** — Generates a `manifesto_<username>.txt` file containing a personalised open-source manifesto based on user-provided inputs, then displays it on screen.
-
----
-
-## Concepts Used
-
-The following shell scripting and Linux concepts are demonstrated across the five scripts:
-
-- **Variables** — User-defined and system-derived (e.g., `$(whoami)`, `$(uname -r)`)
-- **User Input** — `read -p` for interactive prompts
-- **Conditional Statements** — `if-else` for file existence and package checks
-- **Case Statements** — Multi-branch logic based on package names
-- **Loops** — `for` loop over arrays; `while` loop over file lines
-- **Command-line Arguments** — Positional parameters `$1`, `$2` with defaults
-- **File I/O** — Reading files with `IFS= read -r`, writing output with `>`
-- **Text Processing** — `grep`, `awk`, `cut`, `tail`, `tr`
-- **System Commands** — `du`, `ls -ld`, `dpkg`, `date`, `uptime`, `uname`
-- **Exit Codes** — `exit 1` for error handling and early termination
-- **Retry Logic** — Re-checking conditions after a `sleep` delay
+No external packages need to be installed beyond Apache HTTP Server itself.
 
 ---
 
-## Notes
+## About Apache HTTP Server (Audited Software)
 
-- All scripts are written for **Linux environments only**. They will not run natively on Windows or macOS without a compatibility layer.
-- Scripts must be granted execute permission before running (`chmod +x <script>`).
-- `script4.sh` requires a valid, readable log file as its first argument. An appropriate test file is `/var/log/syslog` on Ubuntu or `/var/log/kern.log` on Kali Linux.
-- `script3.sh` reads system directories that may require elevated permissions for accurate size reporting. Run with `sudo` if size values appear incomplete.
-- The manifesto file generated by `script5.sh` is saved in the current working directory as `manifesto_<username>.txt`.
+Apache HTTP Server is a free, open-source, cross-platform web server first released in 1995. It is maintained by the **Apache Software Foundation (ASF)** and distributed under the **Apache License 2.0**, an OSI-approved permissive license that allows use in both open-source and proprietary software.
 
----
-
-## Conclusion
-
-This project demonstrates a practical understanding of open-source principles through the lens of the Apache HTTP Server — a cornerstone of the open web. The scripting assignments reinforce foundational Linux administration skills and reflect the values central to open-source culture: transparency, collaboration, and freedom to inspect and modify software. Together, the theoretical audit and practical scripts form a complete study of open-source software in a real-world context.
+Key facts:
+- **License:** Apache License 2.0 (permissive, OSI-approved)
+- **Repository:** https://github.com/apache/httpd
+- **Governance:** Apache Software Foundation (ASF)
+- **Linux package name:** `apache2` (Debian/Ubuntu) / `httpd` (RHEL/Fedora)
+- **Default config directory:** `/etc/apache2`
 
 ---
 
-*Submitted as part of the Open Source Software course assignment.*
+## Academic Integrity Note
+
+All scripts in this repository are original work written by Utkarsh Sharma, 24BCY10080. All comments and logic are the author's own. Scripts are designed to run on real Linux systems and demonstrate genuine understanding of shell scripting concepts as required by the Open Source Software course rubric.
